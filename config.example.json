@@ -1,0 +1,37 @@
+{
+  "api_id": 1234567,
+  "api_hash": "isi_dari_my.telegram.org",
+  "phone": "+628123456789",
+  "session_name": "userbot_session",
+  "password": "isi_password_2fa_atau_hapus_field_ini",
+
+  "keywords": [
+    {
+      "aliases": ["harga", "price", "berapa"],
+      "reply": "Info harga ada di pinned message ya 🙏"
+    }
+  ],
+  "blacklist": [],
+  "pm": {
+    "enabled": true,
+    "message": "Halo! Saya sedang sibuk, akan segera balas 🙏",
+    "cooldown_seconds": 300
+  },
+
+  "match_mode": "contains",
+  "case_sensitive": false,
+  "cooldown_seconds": 30,
+  "only_first_match": true,
+  "quote_reply": true,
+  "poll_interval": 3,
+
+  "autoReply": true,
+  "pmReply": true,
+  "broadcast": null,
+
+  "API_KEY": "isi_api_key_kamu",
+  "API_CREATE_URL": "https://tokoshopp.web.id/api/payment/create",
+  "API_STATUS_URL": "https://tokoshopp.web.id/api/payment/status",
+  "STATUS_INTERVAL": 5000,
+  "STATUS_TIMEOUT": 1800000
+}
