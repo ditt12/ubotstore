@@ -1,0 +1,13 @@
+{
+  "name": "telegram-userbot-autoreply",
+  "version": "3.0.0",
+  "description": "Userbot Telegram all-in-one: auto-reply, QRIS, broadcast, kalkulator",
+  "main": "arc.js",
+  "scripts": {
+    "start": "node arc.js"
+  },
+  "dependencies": {
+    "telegram": "^2.22.2"
+  },
+  "engines": { "node": ">=16" }
+}
