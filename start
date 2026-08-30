@@ -1,0 +1,221 @@
+#!/bin/bash
+
+set -e
+
+CONFIG="config.json"
+API_KEY_URL="https://tokoshopp.web.id/"
+
+clear
+
+echo "========================================"
+echo "       INSTALL & CONFIG SETUP"
+echo "========================================"
+echo
+
+# ==============================
+# INPUT CONFIG
+# ==============================
+
+read -p "API ID: " API_ID
+read -p "API Hash: " API_HASH
+read -p "Phone (+62...): " PHONE
+
+read -p "Session Name [userbot_session]: " SESSION_NAME
+SESSION_NAME=${SESSION_NAME:-userbot_session}
+
+read -s -p "Password 2FA (kosongkan jika tidak ada): " PASSWORD
+echo
+
+# ==============================
+# API KEY
+# ==============================
+
+echo
+echo "========================================"
+echo "              API KEY"
+echo "========================================"
+echo
+
+echo "[*] Membuka halaman API Key..."
+echo "[*] URL: $API_KEY_URL"
+
+if command -v xdg-open >/dev/null 2>&1; then
+    xdg-open "$API_KEY_URL" >/dev/null 2>&1 &
+elif command -v termux-open-url >/dev/null 2>&1; then
+    termux-open-url "$API_KEY_URL" >/dev/null 2>&1 &
+else
+    echo
+    echo "[!] Browser tidak dapat dibuka otomatis."
+    echo "[!] Silakan buka URL tersebut secara manual."
+fi
+
+echo
+read -p "Masukkan API Key: " API_KEY
+
+# ==============================
+# VALIDASI INPUT
+# ==============================
+
+if [ -z "$API_ID" ]; then
+    echo "[✗] API ID tidak boleh kosong."
+    exit 1
+fi
+
+if [ -z "$API_HASH" ]; then
+    echo "[✗] API Hash tidak boleh kosong."
+    exit 1
+fi
+
+if [ -z "$PHONE" ]; then
+    echo "[✗] Phone tidak boleh kosong."
+    exit 1
+fi
+
+if [ -z "$API_KEY" ]; then
+    echo "[✗] API Key tidak boleh kosong."
+    exit 1
+fi
+
+# ==============================
+# HAPUS CONFIG LAMA
+# ==============================
+
+echo
+echo "[*] Menghapus config.json lama..."
+rm -f "$CONFIG"
+
+# ==============================
+# BUAT CONFIG.JSON
+# ==============================
+
+echo "[*] Membuat config.json..."
+
+if [ -n "$PASSWORD" ]; then
+
+cat > "$CONFIG" <<EOF
+{
+  "api_id": $API_ID,
+  "api_hash": "$API_HASH",
+  "phone": "$PHONE",
+  "session_name": "$SESSION_NAME",
+  "password": "$PASSWORD",
+
+  "keywords": [
+    {
+      "aliases": ["harga", "price", "berapa"],
+      "reply": "Info harga ada di pinned message ya 🙏"
+    }
+  ],
+  "blacklist": [],
+
+  "pm": {
+    "enabled": true,
+    "message": "Halo! Saya sedang sibuk, akan segera balas 🙏",
+    "cooldown_seconds": 300
+  },
+
+  "match_mode": "contains",
+  "case_sensitive": false,
+  "cooldown_seconds": 30,
+  "only_first_match": true,
+  "quote_reply": true,
+  "poll_interval": 3,
+
+  "autoReply": true,
+  "pmReply": true,
+  "broadcast": null,
+
+  "API_KEY": "$API_KEY",
+  "API_CREATE_URL": "https://tokoshopp.web.id/api/payment/create",
+  "API_STATUS_URL": "https://tokoshopp.web.id/api/payment/status",
+  "STATUS_INTERVAL": 5000,
+  "STATUS_TIMEOUT": 1800000
+}
+EOF
+
+else
+
+cat > "$CONFIG" <<EOF
+{
+  "api_id": $API_ID,
+  "api_hash": "$API_HASH",
+  "phone": "$PHONE",
+  "session_name": "$SESSION_NAME",
+
+  "keywords": [
+    {
+      "aliases": ["harga", "price", "berapa"],
+      "reply": "Info harga ada di pinned message ya 🙏"
+    }
+  ],
+  "blacklist": [],
+
+  "pm": {
+    "enabled": true,
+    "message": "Halo! Saya sedang sibuk, akan segera balas 🙏",
+    "cooldown_seconds": 300
+  },
+
+  "match_mode": "contains",
+  "case_sensitive": false,
+  "cooldown_seconds": 30,
+  "only_first_match": true,
+  "quote_reply": true,
+  "poll_interval": 3,
+
+  "autoReply": true,
+  "pmReply": true,
+  "broadcast": null,
+
+  "API_KEY": "$API_KEY",
+  "API_CREATE_URL": "https://tokoshopp.web.id/api/payment/create",
+  "API_STATUS_URL": "https://tokoshopp.web.id/api/payment/status",
+  "STATUS_INTERVAL": 5000,
+  "STATUS_TIMEOUT": 1800000
+}
+EOF
+
+fi
+
+echo "[✓] config.json berhasil dibuat."
+
+# ==============================
+# CEK PACKAGE.JSON
+# ==============================
+
+echo
+echo "[*] Mengecek package.json..."
+
+if [ ! -f "package.json" ]; then
+    echo "[✗] package.json tidak ditemukan!"
+    exit 1
+fi
+
+echo "[✓] package.json ditemukan."
+
+# ==============================
+# NPM INSTALL
+# ==============================
+
+echo
+echo "========================================"
+echo "        INSTALL DEPENDENCIES"
+echo "========================================"
+echo
+
+npm install
+
+echo
+echo "[✓] npm install selesai."
+
+# ==============================
+# START
+# ==============================
+
+echo
+echo "========================================"
+echo "             START APP"
+echo "========================================"
+echo
+
+npm start
